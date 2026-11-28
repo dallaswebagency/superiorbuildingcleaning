@@ -197,14 +197,34 @@ nav.main a[aria-current]{color:var(--red)}
 .refs{margin-top:1.2rem;font-style:italic;color:var(--steel)}
 
 /* ---------- heritage band ---------- */
-.heritage{position:relative;background:#e9edf1;overflow:hidden}
-.heritage img.sky{width:100%;height:520px;object-fit:cover;object-position:50% 30%;display:block;filter:saturate(.85)}
-.heritage .over{position:absolute;inset:0;display:flex;align-items:flex-end;background:linear-gradient(to top,rgba(243,244,245,.92) 0,rgba(243,244,245,.75) 38%,rgba(243,244,245,0) 70%)}
-.heritage .over .wrap{display:grid;grid-template-columns:auto 1fr;gap:2.5rem;align-items:end;padding-bottom:3.2rem}
-.yr{font-family:var(--display);font-weight:900;font-variation-settings:"wdth" 125;font-size:clamp(5rem,15vw,12.5rem);line-height:.8;color:transparent;-webkit-text-stroke:2px var(--red);letter-spacing:-.03em}
-.yr small{display:block;font-size:1rem;-webkit-text-stroke:0;color:var(--red);font-weight:700;letter-spacing:0;margin-bottom:.8rem;font-variation-settings:"wdth" 100}
-.heritage blockquote{margin:0;max-width:24em}
-.heritage blockquote p{font-family:var(--serif);font-size:clamp(1.5rem,2.8vw,2.3rem);line-height:1.22;color:var(--graphite);margin-bottom:1.4rem}
+.heritage{position:relative;background:var(--oxblood);color:#fff;overflow:hidden;padding-block:6rem 0;isolation:isolate}
+.heritage .sky{position:absolute;inset:8% 0 0 0;z-index:-1;background-size:cover;background-position:50% 22%;filter:grayscale(1) contrast(1.2);mix-blend-mode:screen;opacity:.16;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 35%,#000 50%,transparent 80%);mask-image:linear-gradient(to bottom,transparent 0,#000 35%,#000 50%,transparent 80%)}
+.heritage .wrap{position:relative}
+.h-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:4rem;align-items:end}
+.h-quote{margin:0}
+.h-quote .mark{display:block;width:64px;height:48px;color:var(--red);margin-bottom:1.2rem}
+.h-quote p{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,3.6vw,3.2rem);line-height:1.14;letter-spacing:-.01em;margin:0 0 2rem;max-width:17em}
+.h-quote .btn-red{background:#fff;color:var(--oxblood)}
+.h-quote .btn-red:hover{background:var(--caution)}
+.h-year{border-left:2px solid rgba(255,255,255,.25);padding-left:2rem}
+.h-year span{display:block;font-family:var(--display);font-weight:600;font-size:1rem;color:#e7c6c6}
+.h-year b{display:block;font-family:var(--display);font-weight:900;font-variation-settings:"wdth" 125;font-size:clamp(4.5rem,10vw,8.5rem);line-height:.85;letter-spacing:-.03em;margin:.4rem 0 .9rem;color:#fff}
+.ruler{margin-top:4.5rem;padding-bottom:2.6rem}
+.ruler-bar{position:relative;height:56px;border-top:2px solid rgba(255,255,255,.55)}
+.ruler-fill{position:absolute;left:0;top:-2px;height:4px;width:100%;background:var(--caution);transform-origin:left;transform:scaleX(1)}
+.ruler-ticks{position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 1px,transparent 1px calc(100% / 45));background-size:100% 12px;background-repeat:no-repeat}
+.ruler-yrs{display:flex;justify-content:space-between;position:absolute;left:0;right:0;top:0}
+.ruler-yrs i{position:relative;font-style:normal;font-family:var(--display);font-weight:600;font-size:.85rem;color:#e7c6c6;padding-top:26px;width:0;display:flex;justify-content:center;white-space:nowrap}
+.ruler-yrs i::before{content:"";position:absolute;top:0;left:0;width:2px;height:20px;background:rgba(255,255,255,.8)}
+.ruler-yrs i:first-child,.ruler-yrs i:last-child{color:#fff;font-weight:800}
+.ruler-yrs i:first-child{justify-content:flex-start}
+.ruler-yrs i:last-child{justify-content:flex-end}
+.ruler-yrs i:last-child::before{left:auto;right:0}
+.ruler-dot{position:absolute;top:-9px;right:0;width:16px;height:16px;border-radius:50%;background:var(--caution);box-shadow:0 0 0 6px rgba(242,194,48,.25)}
+.js .ruler-fill{transform:scaleX(0);transition:transform 1.8s cubic-bezier(.6,0,.2,1)}
+.js .ruler-dot{opacity:0;transition:opacity .4s ease 1.7s}
+.js .ruler.on .ruler-fill{transform:scaleX(1)}
+.js .ruler.on .ruler-dot{opacity:1}
 
 /* ---------- contact ---------- */
 .contact{background:var(--red);color:#fff;padding-block:5.5rem;position:relative;overflow:hidden}
@@ -250,6 +270,7 @@ footer a:hover{color:#fff;text-decoration:underline}
   nav.main.open ul{flex-direction:column}
   .hero .wrap,.clients .wrap,.creds .wrap,.contact .wrap{grid-template-columns:1fr}
   .arch-col{justify-self:center}
+  .h-grid{grid-template-columns:1fr;gap:2.5rem}
   .f-grid{grid-template-columns:1fr 1fr}
 }
 @media (max-width:760px){
@@ -277,8 +298,9 @@ footer a:hover{color:#fff;text-decoration:underline}
   .t-big,.t-wide{grid-row:auto;grid-column:auto}
   .t-red{min-height:260px}
   .ticket .stamp{display:none}
-  .heritage img.sky{height:560px;object-position:60% 30%}
-  .heritage .over .wrap{grid-template-columns:1fr;gap:1rem}
+  .heritage{padding-top:4.5rem}
+  .h-year{border-left:0;padding-left:0;border-top:2px solid rgba(255,255,255,.25);padding-top:1.4rem}
+  .ruler-yrs i:not(:first-child):not(:last-child){color:transparent}
   .f-grid{grid-template-columns:1fr}
   .callbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:25;background:#fff;border-top:1px solid var(--line);padding:.6rem .8rem calc(.6rem + env(safe-area-inset-bottom,0px));gap:.6rem}
   .callbar .btn{justify-content:center;padding:.85rem}
@@ -290,6 +312,7 @@ footer a:hover{color:#fff;text-decoration:underline}
   .js .hero h1 .ln>span,.js .board li{transform:none;opacity:1}
   .js .hero .arch{clip-path:none}
   .js .hero .fade{opacity:1}
+  .js .ruler-fill{transform:none}.js .ruler-dot{opacity:1}
 }
 </style>
 </head>
@@ -467,14 +490,26 @@ footer a:hover{color:#fff;text-decoration:underline}
 
 <!-- HERITAGE -->
 <section class="heritage" aria-label="Free estimates">
-  <img class="sky" src="images/edmonton-skyline.jpg" alt="Edmonton skyline" loading="lazy">
-  <div class="over">
-    <div class="wrap">
-      <div class="yr"><small>Cleaning Edmonton since</small>1981</div>
-      <blockquote>
+  <div class="sky" style="background-image:url('images/edmonton-skyline.jpg')" role="img" aria-label="Edmonton skyline"></div>
+  <div class="wrap">
+    <div class="h-grid">
+      <blockquote class="h-quote">
+        <svg class="mark" viewBox="0 0 64 48" fill="currentColor" aria-hidden="true"><path d="M0 48V28C0 12 8 3 24 0l3 7C18 10 14 16 14 24h12v24zm36 0V28C36 12 44 3 60 0l3 7c-9 3-13 9-13 17h12v24z"/></svg>
         <p>For results like no other, you have to choose a cleaning company like no other.</p>
         <a class="btn btn-red" href="https://www.superiorbuildingcleaning.com/contact-us">Call us for a free estimate</a>
       </blockquote>
+      <div class="h-year">
+        <span>Cleaning Edmonton since</span>
+        <b>1981</b>
+        <span>Family owned and operated</span>
+      </div>
+    </div>
+    <div class="ruler" id="ruler" aria-hidden="true">
+      <div class="ruler-bar">
+        <div class="ruler-fill"></div>
+        <div class="ruler-yrs"><i>1981</i><i>1986</i><i>1991</i><i>1996</i><i>2001</i><i>2006</i><i>2011</i><i>2016</i><i>2021</i><i>Today</i></div>
+        <div class="ruler-dot"></div>
+      </div>
     </div>
   </div>
 </section>
@@ -552,6 +587,8 @@ window.addEventListener('load',function(){requestAnimationFrame(function(){docum
 setTimeout(function(){document.documentElement.classList.add('loaded')},1200);
 var btn=document.querySelector('.menu-btn'),nav=document.getElementById('mainnav');
 btn.addEventListener('click',function(){var o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o);btn.textContent=o?'Close':'Menu'});
+var ruler=document.getElementById('ruler');
+if('IntersectionObserver' in window){new IntersectionObserver(function(e,o){e.forEach(function(x){if(x.isIntersecting){ruler.classList.add('on');o.disconnect()}})},{threshold:.6}).observe(ruler)}else{ruler.classList.add('on')}
 var board=document.getElementById('board');
 if('IntersectionObserver' in window){new IntersectionObserver(function(e,o){e.forEach(function(x){if(x.isIntersecting){board.classList.add('on');o.disconnect()}})},{threshold:.35}).observe(board)}else{board.classList.add('on')}
 </script>
